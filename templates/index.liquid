@@ -1,0 +1,23 @@
+{% comment %}
+  The homepage template
+{% endcomment %}
+
+{% section 'hero' %}
+{% section 'featured-products' %}
+{% section 'features' %}
+{% section 'testimonials' %}
+{% section 'newsletter' %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ shop.name | json }},
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ routes.search_url }}?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "url": {{ request.origin | json }}
+}
+</script>
